@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>OAuth Callback</title></head>
+<body style="font-family:system-ui;max-width:640px;margin:3rem auto;padding:0 1rem">
+  <h2>OAuth Callback</h2>
+  <p>Authorization code:</p>
+  <pre id="code" style="background:#111;color:#0f0;padding:1rem;border-radius:8px;overflow:auto"></pre>
+  <script>
+    const p = new URLSearchParams(location.search);
+    document.getElementById('code').textContent = p.get('code') || p.get('error') || '(no code in URL)';
+  </script>
+</body></html>
